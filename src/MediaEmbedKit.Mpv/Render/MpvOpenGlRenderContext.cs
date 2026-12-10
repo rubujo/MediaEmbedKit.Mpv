@@ -160,6 +160,8 @@ public sealed class MpvOpenGlRenderContext : IDisposable
             return string.IsNullOrEmpty(symbolName) ? IntPtr.Zero : options.GetProcAddress(symbolName!);
         };
 
+        string? rendererName = options.Renderer.ToNativeName();
+
         using (Utf8String apiType = new Utf8String("opengl"))
         {
             IntPtr initParamsPointer = IntPtr.Zero;
@@ -167,6 +169,7 @@ public sealed class MpvOpenGlRenderContext : IDisposable
             IntPtr drmDisplayPointer = IntPtr.Zero;
             IntPtr drmDrawSurfaceSizePointer = IntPtr.Zero;
             IntPtr drmDisplayV2Pointer = IntPtr.Zero;
+            Utf8String? rendererString = null;
             try
             {
                 MpvOpenGlInitParams initParams = new MpvOpenGlInitParams
@@ -214,6 +217,12 @@ public sealed class MpvOpenGlRenderContext : IDisposable
                     parameters.Add(new MpvRenderParam(MpvRenderParamType.DrmDisplayV2, drmDisplayV2Pointer));
                 }
 
+                if (rendererName != null)
+                {
+                    rendererString = new Utf8String(rendererName);
+                    parameters.Add(new MpvRenderParam(MpvRenderParamType.Renderer, rendererString.Pointer));
+                }
+
                 parameters.Add(MpvRenderParam.Terminator);
 
                 IntPtr context = player.CreateRenderContext(parameters.ToArray());
@@ -221,6 +230,7 @@ public sealed class MpvOpenGlRenderContext : IDisposable
             }
             finally
             {
+                rendererString?.Dispose();
                 Free(initParamsPointer);
                 Free(advancedControlPointer);
                 Free(drmDisplayPointer);

@@ -92,6 +92,7 @@ internal static class Program
         runner.Add("HTTPS 憑證釘選驗證與關閉開關", VerifyDownloadUtilityCertPinning);
 
         runner.Add("Direct3D 11 結構符合 C API 2.6 ABI", VerifyD3D11Abi);
+        runner.Add("MpvRenderRenderer 轉換與預設值", VerifyMpvRenderRendererConversion);
         runner.Add("GitHub API 認證限定官方 HTTPS 來源", VerifyGitHubApiAuthentication);
 
         await runner.RunAsync().ConfigureAwait(false);
@@ -148,10 +149,27 @@ internal static class Program
     {
         AssertEx.Equal(21, (int)MpvRenderParamType.D3D11InitParams, "初始化參數值。");
         AssertEx.Equal(22, (int)MpvRenderParamType.D3D11Fbo, "紋理參數值。");
+        AssertEx.Equal(23, (int)MpvRenderParamType.Renderer, "renderer 參數值。");
         AssertEx.Equal(IntPtr.Size, Marshal.SizeOf<MpvD3D11InitParams>(), "裝置結構大小。");
         AssertEx.Equal(IntPtr.Size, Marshal.SizeOf<MpvD3D11Fbo>(), "紋理結構大小。");
         AssertEx.Equal(IntPtr.Zero, Marshal.OffsetOf<MpvD3D11InitParams>(nameof(MpvD3D11InitParams.Device)), "裝置欄位偏移。");
         AssertEx.Equal(IntPtr.Zero, Marshal.OffsetOf<MpvD3D11Fbo>(nameof(MpvD3D11Fbo.Texture)), "紋理欄位偏移。");
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// 驗證 <see cref="MpvRenderRenderer"/> 與 <see cref="MpvOpenGlRenderContextOptions.Renderer"/> 的預設值與轉換防呆。
+    /// </summary>
+    private static Task VerifyMpvRenderRendererConversion()
+    {
+        MpvOpenGlRenderContextOptions options = new MpvOpenGlRenderContextOptions(_ => IntPtr.Zero);
+        AssertEx.Equal(MpvRenderRenderer.Default, options.Renderer, "預設 Renderer 應為 Default。");
+        AssertEx.True(MpvRenderRenderer.Default.ToNativeName() is null, "Default 不應傳入原生名稱。");
+        AssertEx.Equal("gpu-next", MpvRenderRenderer.GpuNext.ToNativeName(), "GpuNext 原生名稱錯誤。");
+        AssertEx.Equal("gpu", MpvRenderRenderer.Gpu.ToNativeName(), "Gpu 原生名稱錯誤。");
+        AssertEx.Throws<ArgumentOutOfRangeException>(
+            delegate { _ = ((MpvRenderRenderer)99).ToNativeName(); },
+            "未定義的 MpvRenderRenderer 應擲出 ArgumentOutOfRangeException。");
         return Task.CompletedTask;
     }
 

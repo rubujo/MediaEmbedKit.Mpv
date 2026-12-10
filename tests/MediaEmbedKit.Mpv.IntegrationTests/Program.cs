@@ -2635,6 +2635,27 @@ internal static class Program
             {
                 AssertNegativeMpvError(ex, "無 OpenGL context 的 OpenGL render 建立錯誤");
             }
+
+            foreach (MpvRenderRenderer renderer in new[] { MpvRenderRenderer.GpuNext, MpvRenderRenderer.Gpu })
+            {
+                MpvOpenGlRenderContextOptions rendererOptions = new MpvOpenGlRenderContextOptions(delegate
+                {
+                    return IntPtr.Zero;
+                });
+                rendererOptions.Renderer = renderer;
+
+                try
+                {
+                    using (MpvOpenGlRenderContext context = player.CreateOpenGlRenderContext(rendererOptions))
+                    {
+                        IntegrationAssert.True(context.DangerousHandle != IntPtr.Zero, "指定 renderer 建立的 OpenGL render context 控制代碼不可為零。");
+                    }
+                }
+                catch (MpvException ex)
+                {
+                    AssertNegativeMpvError(ex, $"指定 renderer ({renderer}) 的 OpenGL render 建立錯誤");
+                }
+            }
         }
 
         return Task.CompletedTask;

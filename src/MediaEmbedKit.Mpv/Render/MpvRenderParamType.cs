@@ -103,5 +103,9 @@ public enum MpvRenderParamType
     /// <summary>
     /// 指定 Direct3D 11 紋理目標；需要 C API 2.6。
     /// </summary>
-    D3D11Fbo = 22
+    D3D11Fbo = 22,
+    /// <summary>
+    /// 指定 video renderer 名稱（如 <c>"gpu-next"</c> 或 <c>"gpu"</c>）；需要 C API 2.7。
+    /// </summary>
+    Renderer = 23
 }

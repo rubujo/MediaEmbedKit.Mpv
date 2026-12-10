@@ -81,4 +81,13 @@ public sealed class MpvOpenGlRenderContextOptions
     /// 第二版 DRM 顯示參數；不使用 DRM 時為 <see langword="null"/>。
     /// </value>
     public MpvOpenGlDrmDisplayOptions? DrmDisplayV2 { get; set; }
+
+    /// <summary>
+    /// 取得或設定建立 OpenGL render API 內容時要使用的視訊 renderer。
+    /// </summary>
+    /// <value>
+    /// 預設為 <see cref="MpvRenderRenderer.Default"/>（不傳入該參數，由 libmpv 自動選擇）；
+    /// 指定為 <see cref="MpvRenderRenderer.GpuNext"/> 或 <see cref="MpvRenderRenderer.Gpu"/> 時需要 libmpv C API 2.7 以上版本。
+    /// </value>
+    public MpvRenderRenderer Renderer { get; set; } = MpvRenderRenderer.Default;
 }

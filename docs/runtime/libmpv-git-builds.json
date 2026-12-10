@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastCheckedDate": "2026-11-14",
+  "lastCheckedDate": "2026-12-10",
   "stableBaseline": {
     "mpvTag": "v0.41.0",
     "clientApiVersion": "2.5",
@@ -15,26 +15,26 @@
     {
       "name": "Shinchiro",
       "repository": "shinchiro/mpv-winbuild-cmake",
-      "releaseTag": "20261111",
-      "releaseUrl": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/tag/20261111",
-      "publishedAt": "2026-11-11T00:54:46Z",
-      "mpvCommit": "bcde6b93cc",
+      "releaseTag": "20261210",
+      "releaseUrl": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/tag/20261210",
+      "publishedAt": "2026-12-10T00:52:09Z",
+      "mpvCommit": "afd386480c",
       "sourceKind": "git-build",
       "cApiStatus": "header-additions",
-      "managedAction": "已補齊 C API 2.6 的 Direct3D 11 參數列舉與原生結構；未新增高階繪製內容或切換 UI 後端。",
-      "notes": "相對 v0.41.0：client.h 升為 2.6；render.h 新增參數 21、22 與 d3d11 後端名稱，render_d3d11.h 新增兩個單指標結構；render_gl.h、stream_cb.h 無差異。2026-11-14 已在 Windows x64 通過硬體與 WARP 裝置的紅、藍影像紋理讀回及交換鏈視窗呈現，硬體裝置另通過 H.264 d3d11va 解碼，警告與錯誤皆為 0；詳見 D3D11_VALIDATION.md。"
+      "managedAction": "已補齊 C API 2.6 的 Direct3D 11 參數列舉與原生結構，以及 C API 2.7 的 MpvRenderParamType.Renderer、MpvRenderRenderer 列舉與 MpvOpenGlRenderContextOptions.Renderer；未新增高階 D3D11 繪製內容或切換 UI 後端。",
+      "notes": "相對 v0.41.0：client.h 升為 2.7（另含 mpv_command_node _name 說明與 mpv_wait_async_requests 註解調整）；render.h 新增參數 21、22、23（MPV_RENDER_PARAM_RENDERER）、d3d11 後端名稱與 gpu / gpu-next renderer 常數，render_d3d11.h 新增兩個單指標結構；render_gl.h、stream_cb.h 無差異。2026-11-14 已在 Windows x64 以當期建置通過 D3D11 紋理讀回、交換鏈呈現與 d3d11va 驗證（見 D3D11_VALIDATION.md）；本次 2026-12-10 僅完成標頭比對與受控列舉對齊。"
     },
     {
       "name": "Zhongfly",
       "repository": "zhongfly/mpv-winbuild",
-      "releaseTag": "2026-11-13-fe753a7824",
-      "releaseUrl": "https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-11-13-fe753a7824",
-      "publishedAt": "2026-11-13T12:34:07Z",
-      "mpvCommit": "fe753a7824",
+      "releaseTag": "2026-12-10-afd386480c",
+      "releaseUrl": "https://github.com/zhongfly/mpv-winbuild/releases/tag/2026-12-10-afd386480c",
+      "publishedAt": "2026-12-10T12:42:55Z",
+      "mpvCommit": "afd386480c",
       "sourceKind": "git-build",
       "cApiStatus": "header-additions",
-      "managedAction": "已補齊 C API 2.6 的 Direct3D 11 參數列舉與原生結構；未新增高階繪製內容或切換 UI 後端。",
-      "notes": "相對 v0.41.0：client.h 升為 2.6；render.h 新增參數 21、22 與 d3d11 後端名稱，render_d3d11.h 新增兩個單指標結構；render_gl.h、stream_cb.h 無差異。2026-11-14 已在 Windows x64 通過硬體與 WARP 裝置的紅、藍影像紋理讀回及交換鏈視窗呈現，硬體裝置另通過 H.264 d3d11va 解碼，警告與錯誤皆為 0；詳見 D3D11_VALIDATION.md。"
+      "managedAction": "已補齊 C API 2.6 的 Direct3D 11 參數列舉與原生結構，以及 C API 2.7 的 MpvRenderParamType.Renderer、MpvRenderRenderer 列舉與 MpvOpenGlRenderContextOptions.Renderer；未新增高階 D3D11 繪製內容或切換 UI 後端。",
+      "notes": "相對 v0.41.0：client.h 升為 2.7（另含 mpv_command_node _name 說明與 mpv_wait_async_requests 註解調整）；render.h 新增參數 21、22、23（MPV_RENDER_PARAM_RENDERER）、d3d11 後端名稱與 gpu / gpu-next renderer 常數，render_d3d11.h 新增兩個單指標結構；render_gl.h、stream_cb.h 無差異。2026-11-14 已在 Windows x64 以當期建置通過 D3D11 紋理讀回、交換鏈呈現與 d3d11va 驗證（見 D3D11_VALIDATION.md）；本次 2026-12-10 僅完成標頭比對與受控列舉對齊。"
     }
   ]
 }
